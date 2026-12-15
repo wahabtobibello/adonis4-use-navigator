@@ -42,22 +42,34 @@ jobs:
           generate_release_notes: true
 
       - name: Publish to Open VSX (Antigravity IDE)
-        if: ${{ secrets.OVSX_PAT != '' }}
         working-directory: packages/vscode-extension
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
-        run: npx --yes ovsx publish adonis4-use-navigator-*.vsix -p "$OVSX_PAT"
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            npx --yes ovsx publish adonis4-use-navigator-*.vsix -p "$OVSX_PAT"
+          else
+            echo "OVSX_PAT secret not configured; skipping Open VSX publish."
+          fi
 
       - name: Publish to Visual Studio Marketplace (VS Code)
-        if: ${{ secrets.VSCE_PAT != '' }}
         working-directory: packages/vscode-extension
         env:
           VSCE_PAT: ${{ secrets.VSCE_PAT }}
-        run: npx --yes @vscode/vsce publish --packagePath adonis4-use-navigator-*.vsix -p "$VSCE_PAT"
+        run: |
+          if [ -n "$VSCE_PAT" ]; then
+            npx --yes @vscode/vsce publish --packagePath adonis4-use-navigator-*.vsix -p "$VSCE_PAT"
+          else
+            echo "VSCE_PAT secret not configured; skipping VS Code Marketplace publish."
+          fi
 
       - name: Publish to JetBrains Marketplace
-        if: ${{ secrets.JETBRAINS_TOKEN != '' }}
         working-directory: packages/jetbrains-plugin
         env:
           JETBRAINS_TOKEN: ${{ secrets.JETBRAINS_TOKEN }}
-        run: ./gradlew publishPlugin
+        run: |
+          if [ -n "$JETBRAINS_TOKEN" ]; then
+            ./gradlew publishPlugin
+          else
+            echo "JETBRAINS_TOKEN secret not configured; skipping JetBrains Marketplace publish."
+          fi
