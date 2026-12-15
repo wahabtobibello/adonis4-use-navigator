@@ -1,0 +1,40 @@
+<idea-plugin>
+    <id>io.github.wahabtobibello.adonis4usenavigator</id>
+    <name>AdonisJS 4 Use Navigator</name>
+    <vendor url="https://github.com/wahabtobibello/adonis4-use-navigator">Wahab Bello</vendor>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>JavaScript</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <psi.referenceContributor
+            language="JavaScript"
+            implementation="io.github.wahabtobibello.adonis4.AdonisIocReferenceContributor"/>
+
+        <projectService
+            serviceImplementation="io.github.wahabtobibello.adonis4.AdonisSettingsState"/>
+
+        <projectConfigurable
+            parentId="tools"
+            instance="io.github.wahabtobibello.adonis4.AdonisSettingsConfigurable"
+            id="io.github.wahabtobibello.adonis4.settings"
+            displayName="AdonisJS 4 Use Navigator"/>
+
+        <postStartupActivity
+            implementation="io.github.wahabtobibello.adonis4.AdonisTypesStartupActivity"/>
+
+        <notificationGroup
+            id="AdonisJS 4 Use Navigator"
+            displayType="BALLOON"/>
+    </extensions>
+
+    <actions>
+        <action
+            id="io.github.wahabtobibello.adonis4.GenerateTypes"
+            class="io.github.wahabtobibello.adonis4.GenerateAdonisIocTypesAction"
+            text="AdonisJS 4: Generate IoC Types (.adonis-ioc.d.ts)"
+            description="Generate .adonis-ioc.d.ts and jsconfig.json for AdonisJS 4 IoC use() IntelliSense">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>

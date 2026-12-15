@@ -1,0 +1,7 @@
+node_modules/
+*.vsix
+packages/jetbrains-plugin/.gradle/
+packages/jetbrains-plugin/.intellijPlatform/
+packages/jetbrains-plugin/build/
+.idea/
+.DS_Store

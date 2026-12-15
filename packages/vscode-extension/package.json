@@ -1,0 +1,64 @@
+{
+  "name": "adonis4-use-navigator",
+  "displayName": "AdonisJS 4 Use Navigator",
+  "description": "Cmd+Click / Go to Definition for AdonisJS 4 IoC use() and Factory.model() imports, with opt-in .adonis-ioc.d.ts generation for method click-through and IntelliSense.",
+  "publisher": "wahabtobibello",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/wahabtobibello/adonis4-use-navigator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wahabtobibello/adonis4-use-navigator/issues"
+  },
+  "homepage": "https://github.com/wahabtobibello/adonis4-use-navigator#readme",
+  "keywords": [
+    "adonis",
+    "adonisjs",
+    "adonis4",
+    "ioc",
+    "goto-definition",
+    "navigation",
+    "javascript"
+  ],
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [
+    "onLanguage:javascript",
+    "workspaceContains:**/package.json"
+  ],
+  "main": "./extension.js",
+  "scripts": {
+    "test": "node test/ioc.test.js",
+    "package": "node build-vsix.js"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "adonis4UseNavigator.generateTypes",
+        "title": "AdonisJS 4: Generate IoC Types (.adonis-ioc.d.ts)"
+      }
+    ],
+    "configuration": {
+      "title": "AdonisJS 4 Use Navigator",
+      "properties": {
+        "adonis4UseNavigator.autoGenerateTypes": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically generate and keep .adonis-ioc.d.ts and jsconfig.json up to date for method click-through and autocomplete."
+        },
+        "adonis4UseNavigator.addToGitExclude": {
+          "type": "boolean",
+          "default": true,
+          "description": "When generating .adonis-ioc.d.ts and jsconfig.json, add them to the local .git/info/exclude file so git status stays clean."
+        }
+      }
+    }
+  }
+}
